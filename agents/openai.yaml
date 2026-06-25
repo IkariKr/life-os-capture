@@ -1,0 +1,4 @@
+interface:
+  display_name: "Life OS Capture"
+  short_description: "Capture reusable project lessons into Life OS vault notes."
+  default_prompt: "Use -os-capture to summarize this finished work into my Life OS vault and keep only reusable lessons."
