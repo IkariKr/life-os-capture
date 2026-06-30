@@ -4,19 +4,20 @@ Capture project retrospectives, debugging lessons, and reusable methods into a `
 
 This skill intentionally uses the lowest-token vault resolution strategy:
 
-- Read only the `LIFE_OS_PATH` environment variable
+- Resolve the path from process, user, and machine `LIFE_OS_PATH`
+- Fall back to `.local/life-os-path.txt` when environment refresh is unreliable
 - Do not perform a broad filesystem search
-- Ask the user for the absolute path only when the variable is missing or invalid
-- Persist the provided path back into the environment for future sessions
+- Ask the user for the absolute path only when all configured sources are missing or invalid
+- Persist the provided path back into the environment and local fallback for future sessions
 
 ## Contents
 
 - `SKILL.md`
   Main execution rules and writing constraints.
 - `scripts/get-life-os-path.ps1`
-  Reads and validates `LIFE_OS_PATH`.
+  Reads and validates configured Life OS path sources.
 - `scripts/set-life-os-path.ps1`
-  Validates a user-provided path and writes it to the process or user environment.
+  Validates a user-provided path and writes it to the process environment, optional user environment, and local fallback.
 
 ## Usage
 

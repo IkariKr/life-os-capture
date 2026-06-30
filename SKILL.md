@@ -1,6 +1,6 @@
 ---
 name: life-os-capture
-description: Summarizes finished work, project experience, and reusable lessons into a Life OS Obsidian vault. Use when Codex needs to capture a completed task, debugging session, implementation review, or project retrospective into Life OS, especially for requests to summarize into Life OS, capture reusable lessons in the vault, or write finished work into the user's notes. Always read environment variable `LIFE_OS_PATH` first; if it is missing or invalid, ask the user for the vault path and run `scripts/set-life-os-path.ps1` to persist it before writing notes.
+description: Summarizes finished work, project experience, and reusable lessons into a Life OS Obsidian vault. Use when Codex needs to capture a completed task, debugging session, implementation review, or project retrospective into Life OS, especially for requests to summarize into Life OS, capture reusable lessons in the vault, or write finished work into the user's notes. Always resolve the vault path with `scripts/get-life-os-path.ps1` first; if all configured sources are missing or invalid, ask the user for the vault path and run `scripts/set-life-os-path.ps1` to persist it before writing notes.
 ---
 
 # Life OS Capture
@@ -12,9 +12,9 @@ Capture reusable lessons from finished work into a Life OS vault without spendin
 ### 1. Resolve the vault path first
 
 - First read `LIFE_OS_PATH`. Do not scan the filesystem as a normal path-discovery strategy.
-- Run `scripts/get-life-os-path.ps1` when you want a deterministic check.
-- If the variable is missing or points to an invalid vault, ask the user for the absolute Life OS path.
-- After the user provides the path, run `scripts/set-life-os-path.ps1 -Path "<path>" -Scope User` so future sessions can reuse it.
+- Run `scripts/get-life-os-path.ps1` for a deterministic check. It resolves the path in this order: process `LIFE_OS_PATH`, user `LIFE_OS_PATH`, machine `LIFE_OS_PATH`, then `.local/life-os-path.txt`.
+- If every configured source is missing or points to an invalid vault, ask the user for the absolute Life OS path.
+- After the user provides the path, run `scripts/set-life-os-path.ps1 -Path "<path>" -Scope User` so future sessions can reuse it through both the user environment and the local fallback file.
 
 ### 2. Load only the minimum vault context
 
@@ -68,6 +68,6 @@ powershell -ExecutionPolicy Bypass -File scripts/set-life-os-path.ps1 -Path "H:\
 ## Scripts
 
 - `scripts/get-life-os-path.ps1`
-  Returns the validated `LIFE_OS_PATH` value. Fails fast if the variable is missing or stale.
+  Returns the first valid configured vault path from process, user, machine, or local fallback sources.
 - `scripts/set-life-os-path.ps1`
-  Validates a user-provided vault path and writes it to the current process and, when requested, the user environment.
+  Validates a user-provided vault path and writes it to the current process, the local fallback file, and, when requested, the user environment.

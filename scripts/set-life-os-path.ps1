@@ -6,6 +6,10 @@ param(
     [string]$Scope = "User"
 )
 
+$skillRoot = Split-Path -Parent $PSScriptRoot
+$localConfigDirectory = Join-Path -Path $skillRoot -ChildPath ".local"
+$localPathFile = Join-Path -Path $localConfigDirectory -ChildPath "life-os-path.txt"
+
 if (-not (Test-Path -LiteralPath $Path -PathType Container)) {
     throw "Path does not exist or is not a directory: $Path"
 }
@@ -34,10 +38,16 @@ if ($missingItems.Count -gt 0) {
 
 $env:LIFE_OS_PATH = $resolvedPath
 
+if (-not (Test-Path -LiteralPath $localConfigDirectory -PathType Container)) {
+    New-Item -Path $localConfigDirectory -ItemType Directory -Force | Out-Null
+}
+
+Set-Content -LiteralPath $localPathFile -Value $resolvedPath -Encoding UTF8
+
 if ($Scope -eq "User") {
     [Environment]::SetEnvironmentVariable("LIFE_OS_PATH", $resolvedPath, "User")
-    Write-Output "LIFE_OS_PATH saved for current process and user profile: $resolvedPath"
+    Write-Output "LIFE_OS_PATH saved for current process, user profile, and local fallback: $resolvedPath"
     exit 0
 }
 
-Write-Output "LIFE_OS_PATH saved for current process only: $resolvedPath"
+Write-Output "LIFE_OS_PATH saved for current process and local fallback: $resolvedPath"
