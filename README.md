@@ -2,6 +2,8 @@
 
 Capture project retrospectives, debugging lessons, and reusable methods into a `Life OS` vault.
 
+For shared terminology, see `GLOSSARY.md` first.
+
 This skill intentionally uses the lowest-token vault resolution strategy:
 
 - Resolve the path from process, user, and machine `LIFE_OS_PATH`
@@ -12,8 +14,18 @@ This skill intentionally uses the lowest-token vault resolution strategy:
 
 ## Contents
 
+- `GLOSSARY.md`
+  Canonical definitions for the core terms used across this skill.
+- `contracts/`
+  Structured output contracts for later decision and write phases.
+- `deliverables/`
+  Execution evidence showing which roadmap phases have actually been completed and reviewed.
 - `SKILL.md`
   Main execution rules and writing constraints.
+- `ROADMAP.md`
+  Product and implementation roadmap for the next stages of `life-os-capture`.
+- `SOPs/`
+  Phase-by-phase SOP documents derived from the roadmap.
 - `scripts/get-life-os-path.ps1`
   Reads and validates configured Life OS path sources.
 - `scripts/set-life-os-path.ps1`
